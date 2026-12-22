@@ -1,0 +1,6 @@
+{
+  "name": "NexShell",
+  "description": "Sleek Wayland-native Linux terminal emulator built with Rust and iced, featuring customizable themes, tabs, split panes, and custom keybinds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
