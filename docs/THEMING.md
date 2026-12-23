@@ -2,7 +2,7 @@
 
 NexShell includes a pure-Rust Linux/Wayland desktop style engine (`src/config/desktop_theme.rs`) that automatically adopts your desktop's colors, light/dark polarity, UI & monospace fonts, and window corner radius—**without linking GTK, GDK, or Qt**.
 
-![NexShell Settings Drawer and Desktop Theme Sync](screenshots/nexshell-settings-themes.jpg)
+![NexShell Settings Drawer and Built-in Palettes](screenshots/nexshell-settings-themes.png)
 
 ---
 
@@ -53,7 +53,7 @@ Selecting any built-in palette in **Settings → Themes** applies it immediately
 | **Kanagawa Wave** | Dark | `#1f1f28` | `#2a2a37` | `#7e9cd8` |
 | **Alabaster Light** | Light | `#f7f8fa` | `#eef0f4` | `#2563eb` |
 
-![NexShell Alabaster Light Theme](screenshots/nexshell-alabaster-light.jpg)
+![NexShell Alabaster Light Theme](screenshots/nexshell-alabaster-light.png)
 
 ---
 

@@ -202,15 +202,53 @@ function renderFastfetch(theme: TerminalTheme, settings: TerminalSettings): Term
         ? 'iced_wgpu (OpenGL ES 3.2)'
         : 'iced_tiny_skia (CPU fallback)';
 
-  const art = [
-    '      /\\       ',
-    '     /  \\      ',
-    '    / /\\ \\     ',
-    '   / /  \\ \\    ',
-    '  / / /\\ \\ \\   ',
-    ' / / /  \\ \\ \\  ',
-    '/_/ /    \\_\\_\\ ',
-    '               ',
+  const outerBlue = theme.variant === 'dark' ? '#51a2da' : '#3c6eb4';
+  const innerAccent = theme.variant === 'dark' ? '#eef6ff' : '#1d4ed8';
+
+  const logoRows: Array<Array<{ text: string; fg?: string; bold?: boolean }>> = [
+    [{ text: '     .::::::::.    ', fg: outerBlue, bold: true }],
+    [
+      { text: '   .:::::', fg: outerBlue, bold: true },
+      { text: 'coodc', fg: innerAccent, bold: true },
+      { text: '::.  ', fg: outerBlue, bold: true },
+    ],
+    [
+      { text: '  ::::::', fg: outerBlue, bold: true },
+      { text: 'dO', fg: innerAccent, bold: true },
+      { text: ':::', fg: outerBlue, bold: true },
+      { text: 'Od', fg: innerAccent, bold: true },
+      { text: '::  ', fg: outerBlue, bold: true },
+    ],
+    [
+      { text: '  ::::::', fg: outerBlue, bold: true },
+      { text: 'dO', fg: innerAccent, bold: true },
+      { text: ':::::::  ', fg: outerBlue, bold: true },
+    ],
+    [
+      { text: '  :::', fg: outerBlue, bold: true },
+      { text: 'coOdOoc', fg: innerAccent, bold: true },
+      { text: ':::::  ', fg: outerBlue, bold: true },
+    ],
+    [
+      { text: '  ::', fg: outerBlue, bold: true },
+      { text: 'dO', fg: innerAccent, bold: true },
+      { text: '::', fg: outerBlue, bold: true },
+      { text: 'dO', fg: innerAccent, bold: true },
+      { text: ':::::::  ', fg: outerBlue, bold: true },
+    ],
+    [
+      { text: '  ::', fg: outerBlue, bold: true },
+      { text: 'dO', fg: innerAccent, bold: true },
+      { text: '::', fg: outerBlue, bold: true },
+      { text: 'dO', fg: innerAccent, bold: true },
+      { text: ':::::::  ', fg: outerBlue, bold: true },
+    ],
+    [
+      { text: '  ::', fg: outerBlue, bold: true },
+      { text: "'coOd'", fg: innerAccent, bold: true },
+      { text: '::::::   ', fg: outerBlue, bold: true },
+    ],
+    [{ text: "   '::::::::::'    ", fg: outerBlue, bold: true }],
   ];
 
   const info: Array<[string, string]> = [
@@ -225,18 +263,18 @@ function renderFastfetch(theme: TerminalTheme, settings: TerminalSettings): Term
   ];
 
   const rows: TerminalLine[] = [];
-  for (let i = 0; i < art.length; i++) {
+  for (let i = 0; i < info.length; i++) {
     const [k, v] = info[i];
     rows.push(
       makeLine([
-        { text: art[i], fg: 'cyan', bold: true },
+        ...logoRows[i],
         { text: `${k}: `, fg: 'blue', bold: true },
         { text: v, fg: undefined },
       ])
     );
   }
 
-  // ANSI color bar swatch line
+  // ANSI color bar swatch line aligned with bottom row of Fedora logo
   const swatchKeys: Array<AnsiSegment['fg']> = [
     'black',
     'red',
@@ -249,7 +287,7 @@ function renderFastfetch(theme: TerminalTheme, settings: TerminalSettings): Term
   ];
   rows.push(
     makeLine([
-      { text: '               ' },
+      ...logoRows[8],
       ...swatchKeys.map((k) => ({ text: '███', fg: k })),
     ])
   );

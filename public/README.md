@@ -4,7 +4,7 @@
 
 NexShell pairs a pure-Wayland `iced` + `wgpu` (Vulkan) rendering pipeline with a real `portable-pty` + `vt100` terminal engine, split-pane workspaces, a dedicated two-row floating prompt dock, and automatic desktop theme synchronization—with **zero Qt, zero GTK, and zero GDK** library dependencies.
 
-![NexShell Obsidian Workspace](docs/screenshots/nexshell-obsidian-workspace.jpg)
+![NexShell Obsidian Workspace](docs/screenshots/nexshell-obsidian-workspace.png)
 
 ---
 
@@ -24,22 +24,22 @@ NexShell pairs a pure-Wayland `iced` + `wgpu` (Vulkan) rendering pipeline with a
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/nexshell-obsidian-workspace.jpg" alt="NexShell Obsidian Workspace" />
-      <p align="center"><strong>Obsidian Workspace</strong> · Clean output card and two-row floating prompt dock</p>
+      <img src="docs/screenshots/nexshell-obsidian-workspace.png" alt="NexShell Obsidian Workspace" />
+      <p align="center"><strong>Obsidian Workspace</strong> · Dual-pane Studio layout with <code>fastfetch</code>, <code>ls -la</code>, <code>git status</code>, and <code>cargo check</code></p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/nexshell-split-panes.jpg" alt="NexShell Split Panes and TUI" />
-      <p align="center"><strong>Split Panes & Full TUI Support</strong> · Cargo builds, htop, and live logs side by side</p>
+      <img src="docs/screenshots/nexshell-split-panes.png" alt="NexShell Three-Pane Split Layout" />
+      <p align="center"><strong>Recursive Split Panes</strong> · Vertical and horizontal splits running <code>fastfetch</code>, <code>cargo check</code>, and <code>wayland-info</code></p>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/nexshell-settings-themes.jpg" alt="NexShell Settings Drawer and Desktop Theme Sync" />
-      <p align="center"><strong>Settings Drawer & Theme Sync</strong> · Live Desktop Auto-Sync plus 8 built-in palettes</p>
+      <img src="docs/screenshots/nexshell-settings-themes.png" alt="NexShell Settings Drawer and Built-in Palettes" />
+      <p align="center"><strong>Settings Drawer &amp; Palettes</strong> · Zoomed pane with 8 curated themes and live custom color overrides</p>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/nexshell-alabaster-light.jpg" alt="NexShell Alabaster Light Theme" />
-      <p align="center"><strong>Alabaster Light</strong> · High-contrast daylight mode and automatic light/dark polarity</p>
+      <img src="docs/screenshots/nexshell-alabaster-light.png" alt="NexShell Alabaster Light Theme" />
+      <p align="center"><strong>Alabaster Light</strong> · High-contrast daylight studio palette with crisp syntax readability</p>
     </td>
   </tr>
 </table>
