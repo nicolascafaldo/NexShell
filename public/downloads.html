@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexShell — Downloads &amp; Documentation for Fedora Linux 45</title>
+  <meta name="description" content="Download NexShell v0.8.0 for Fedora Linux 45. Pure Wayland, GPU-accelerated Rust terminal emulator with automatic desktop theme sync, split panes, and RPM/DNF installer." />
+  <meta property="og:title" content="NexShell — Wayland-Native Terminal for Fedora 45" />
+  <meta property="og:description" content="Download NexShell v0.8.0 (RPM/DNF source archive), inspect screenshots, verify SHA-256 checksums, and read documentation." />
+  <meta property="og:image" content="./docs/screenshots/nexshell-obsidian-workspace.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1015;
+      --surface: #131720;
+      --surface-alt: #1a202c;
+      --border: #252d3b;
+      --border-strong: #323d50;
+      --fg: #e5ebf2;
+      --muted: #8694a8;
+      --accent: #5ea1ff;
+      --accent-hover: #7bb4ff;
+      --accent-ink: #08111f;
+      --green: #8bd49c;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 3-Zone Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 16, 21, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--fg);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--fg);
+      font-weight: 500;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+    }
+
+    .meta-line {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      margin: 0 0 18px;
+    }
+
+    .meta-line span {
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 19ch;
+    }
+
+    .hero-copy {
+      margin: 0 0 28px;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions .btn-primary {
+      padding: 12px 22px;
+      font-size: 0.94rem;
+    }
+
+    .checksum-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    .checksum-label {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .checksum-value {
+      color: var(--muted);
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-frame {
+      margin-top: 36px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: zoom-in;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 260ms ease;
+    }
+
+    .hero-frame:hover img {
+      transform: scale(1.008);
+    }
+
+    /* Section chrome */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 8px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Install + Release Manifest Grid */
+    .install-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: #090b0f;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--fg);
+      overflow-x: auto;
+    }
+
+    .code-block .comment {
+      color: #637086;
+    }
+
+    .code-block .cmd {
+      color: var(--accent);
+    }
+
+    .flag-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .flag-list li {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 12px;
+      font-size: 0.86rem;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .flag-list code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--green);
+    }
+
+    .flag-list span {
+      color: var(--muted);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .spec-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 11px 0;
+      width: 42%;
+    }
+
+    .spec-table td {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      padding: 11px 0;
+    }
+
+    .panel-cta {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-cta .btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+    }
+
+    /* Screenshots Bento Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .shot-card {
+      grid-column: span 6;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 160ms ease;
+    }
+
+    .shot-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .shot-card.wide {
+      grid-column: span 7;
+    }
+
+    .shot-card.narrow {
+      grid-column: span 5;
+    }
+
+    .shot-media {
+      position: relative;
+      background: #090b0f;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      cursor: zoom-in;
+      border: none;
+      padding: 0;
+      width: 100%;
+    }
+
+    .shot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 240ms ease;
+    }
+
+    .shot-card:hover .shot-media img {
+      transform: scale(1.018);
+    }
+
+    .shot-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .shot-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .shot-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Docs Grid */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .doc-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    .doc-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .doc-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .doc-path {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--fg);
+      opacity: 0.85;
+    }
+
+    /* Legal Grid */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .legal-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .legal-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .legal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--fg);
+    }
+
+    /* Modals (Lightbox & Legal Reader) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(7, 9, 13, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #090b0f;
+    }
+
+    .legal-modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 82vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .legal-modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      color: var(--fg);
+      line-height: 1.65;
+    }
+
+    .legal-modal-body pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--fg);
+    }
+
+    .legal-modal-body h4 {
+      margin: 18px 0 6px;
+      font-size: 0.94rem;
+      color: var(--accent);
+    }
+
+    .legal-modal-body h4:first-child {
+      margin-top: 0;
+    }
+
+    .legal-modal-body p {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .install-grid,
+      .legal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .docs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .shot-card,
+      .shot-card.wide,
+      .shot-card.narrow {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .docs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flag-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Strict 3-Zone Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="NexShell Home">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>NexShell</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#install">Install</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#legal">Legal</a></li>
+        </ul>
+      </nav>
+
+      <a href="./nexshell-fedora45.zip" download="nexshell-fedora45.zip" class="btn-primary">
+        Download v0.8.0
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="container hero">
+      <p class="meta-line">
+        <span>Release 0.8.0</span> &middot; Fedora Linux 45 &middot; Pure Wayland &middot; Rust + Vulkan &middot; MIT License
+      </p>
+      <h1>Native Wayland terminal built in Rust for Fedora 45.</h1>
+      <p class="hero-copy">
+        GPU-accelerated terminal emulation powered by <code>iced</code>, <code>wgpu</code> Vulkan, and <code>portable-pty</code>. Automatic desktop theme hot-reload, recursive split panes, and a clean two-row prompt dock with zero Qt, GTK, or GDK dependencies.
+      </p>
+
+      <div class="hero-actions">
+        <a href="./nexshell-fedora45.zip" download="nexshell-fedora45.zip" class="btn-primary">
+          Download nexshell-fedora45.zip (57.3 KB)
+        </a>
+        <a href="./index.html" class="btn-secondary">
+          Open Interactive Web Preview
+        </a>
+      </div>
+
+      <div class="checksum-bar">
+        <span class="checksum-label">SHA-256</span>
+        <span class="checksum-value" id="sha256-text">d502f176a93ceeac9d02b723ff2815460b48c9ea6a7901eb51765cc84452ddc5</span>
+        <button type="button" class="btn-ghost" data-copy="d502f176a93ceeac9d02b723ff2815460b48c9ea6a7901eb51765cc84452ddc5">Copy</button>
+      </div>
+
+      <div class="hero-frame" data-lightbox-src="./docs/screenshots/nexshell-obsidian-workspace.jpg" data-lightbox-title="NexShell v0.8.0 — Obsidian Workspace on Fedora Linux 45">
+        <img
+          src="./docs/screenshots/nexshell-obsidian-workspace.jpg"
+          alt="NexShell Obsidian dark theme running fastfetch and ls on Fedora Linux 45 Wayland"
+          width="1600"
+          height="900"
+        />
+      </div>
+    </div>
+
+    <!-- Install & Release Details -->
+    <section id="install">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">01 &middot; Fedora 45 Installation</p>
+          <h2>Build and install natively via RPM and DNF</h2>
+          <p>
+            The source bundle includes the complete Rust workspace, Fedora 45 RPM spec, Wayland desktop entry, default <code>nexshell.toml</code>, and an automated installer script.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <div class="panel">
+            <div class="panel-top">
+              <h3 class="panel-title">Quick Install Commands (Fedora 45)</h3>
+              <button
+                type="button"
+                class="btn-ghost"
+                data-copy="unzip nexshell-fedora45.zip&#10;cd nexshell&#10;chmod +x install.sh&#10;./install.sh --run"
+              >
+                Copy commands
+              </button>
+            </div>
+            <pre class="code-block"><code><span class="comment"># Unpack, build the native RPM, install with dnf, and launch on Wayland</span>
+<span class="cmd">unzip</span> nexshell-fedora45.zip
+<span class="cmd">cd</span> nexshell
+<span class="cmd">chmod</span> +x install.sh
+<span class="cmd">./install.sh</span> --run</code></pre>
+
+            <ul class="flag-list">
+              <li>
+                <code>./install.sh</code>
+                <span>Install missing Fedora build RPMs via <code>dnf</code>, build the package, and install <code>nexshell</code>.</span>
+              </li>
+              <li>
+                <code>./install.sh --run</code>
+                <span>Build, install via <code>dnf</code>, seed <code>~/.config/nexshell/nexshell.toml</code>, and launch NexShell.</span>
+              </li>
+              <li>
+                <code>./install.sh --build-only</code>
+                <span>Compile and output the release <code>.rpm</code> to <code>~/rpmbuild/RPMS/</code> without installing.</span>
+              </li>
+              <li>
+                <code>./install.sh --uninstall</code>
+                <span>Remove the installed <code>nexshell</code> package cleanly using <code>sudo dnf remove</code>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-top">
+              <h3 class="panel-title">Release Manifest</h3>
+            </div>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>Version</th>
+                  <td>0.8.0-1.fc45</td>
+                </tr>
+                <tr>
+                  <th>Target OS</th>
+                  <td>Fedora Linux 45</td>
+                </tr>
+                <tr>
+                  <th>Architecture</th>
+                  <td>x86_64 / aarch64</td>
+                </tr>
+                <tr>
+                  <th>Archive Size</th>
+                  <td>57.3 KB (58,685 B)</td>
+                </tr>
+                <tr>
+                  <th>Renderer</th>
+                  <td>iced 0.13 · wgpu Vulkan</td>
+                </tr>
+                <tr>
+                  <th>Toolkit Deps</th>
+                  <td>Zero Qt / GTK / GDK</td>
+                </tr>
+                <tr>
+                  <th>Runtime Shell</th>
+                  <td>GNU bash (PTY)</td>
+                </tr>
+                <tr>
+                  <th>License</th>
+                  <td>MIT</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="panel-cta">
+              <a href="./nexshell-fedora45.zip" download="nexshell-fedora45.zip" class="btn-primary">
+                Download Source &amp; RPM Bundle
+              </a>
+              <button
+                type="button"
+                class="btn-secondary"
+                style="width:100%; justify-content:center;"
+                data-copy="echo 'd502f176a93ceeac9d02b723ff2815460b48c9ea6a7901eb51765cc84452ddc5  nexshell-fedora45.zip' | sha256sum -c -"
+              >
+                Copy sha256sum Verify Command
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Application Screenshots -->
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">02 &middot; Interface Gallery</p>
+          <h2>Designed for focused Wayland workflows</h2>
+          <p>
+            Click any screenshot to inspect full-resolution details of the output card, split-pane multitasking, live desktop theme sync, and daylight palette.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="shot-card wide">
+            <button
+              type="button"
+              class="shot-media"
+              data-lightbox-src="./docs/screenshots/nexshell-split-panes.jpg"
+              data-lightbox-title="Split Panes & Full TUI Support — Cargo, htop, and systemd logs"
+              aria-label="Inspect Split Panes screenshot"
+            >
+              <img
+                src="./docs/screenshots/nexshell-split-panes.jpg"
+                alt="NexShell split panes showing cargo build, htop system monitor, and live journalctl logs"
+                loading="lazy"
+              />
+            </button>
+            <div class="shot-body">
+              <h3 class="shot-title">Recursive Split Panes &amp; Full TUI Handoff</h3>
+              <p class="shot-desc">
+                Run builds, interactive TUIs like <code>htop</code> and <code>vim</code>, and live logs side by side with automatic PTY keyboard routing and pane focus borders.
+              </p>
+            </div>
+          </article>
+
+          <article class="shot-card narrow">
+            <button
+              type="button"
+              class="shot-media"
+              data-lightbox-src="./docs/screenshots/nexshell-settings-themes.jpg"
+              data-lightbox-title="Flush Settings Drawer — Automatic Desktop Theme Sync & 8 Built-in Palettes"
+              aria-label="Inspect Settings Drawer screenshot"
+            >
+              <img
+                src="./docs/screenshots/nexshell-settings-themes.jpg"
+                alt="NexShell Settings drawer showing Desktop Theme Auto Sync and eight theme swatches"
+                loading="lazy"
+              />
+            </button>
+            <div class="shot-body">
+              <h3 class="shot-title">Desktop Auto-Sync &amp; 8 Built-in Themes</h3>
+              <p class="shot-desc">
+                Live-reloads colors, fonts, and corner radius from Pywal, ModernWM, GTK CSS, KDE, Waybar, Hyprland, and GNOME without linking GTK or Qt.
+              </p>
+            </div>
+          </article>
+
+          <article class="shot-card narrow">
+            <button
+              type="button"
+              class="shot-media"
+              data-lightbox-src="./docs/screenshots/nexshell-alabaster-light.jpg"
+              data-lightbox-title="Alabaster Light — Automatic Daylight Desktop Theme"
+              aria-label="Inspect Alabaster Light screenshot"
+            >
+              <img
+                src="./docs/screenshots/nexshell-alabaster-light.jpg"
+                alt="NexShell Alabaster Light theme showing Fedora DNF listing and Rust cargo tests"
+                loading="lazy"
+              />
+            </button>
+            <div class="shot-body">
+              <h3 class="shot-title">Alabaster Light &amp; Automatic Polarity</h3>
+              <p class="shot-desc">
+                Switches cleanly between dark and high-contrast daylight surfaces when your Wayland desktop changes light/dark mode.
+              </p>
+            </div>
+          </article>
+
+          <article class="shot-card wide">
+            <button
+              type="button"
+              class="shot-media"
+              data-lightbox-src="./docs/screenshots/nexshell-obsidian-workspace.jpg"
+              data-lightbox-title="Obsidian Workspace — Clean Output Card & Floating Prompt Dock"
+              aria-label="Inspect Obsidian Workspace screenshot"
+            >
+              <img
+                src="./docs/screenshots/nexshell-obsidian-workspace.jpg"
+                alt="NexShell Obsidian workspace with clean upper output card and bottom two-row floating prompt dock"
+                loading="lazy"
+              />
+            </button>
+            <div class="shot-body">
+              <h3 class="shot-title">Clean Output Card &amp; Two-Row Prompt Dock</h3>
+              <p class="shot-desc">
+                Keeps the upper output viewport focused on real command output while the floating bottom dock tracks user, directory, shell, history, and quick actions.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation Index -->
+    <section id="docs">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">03 &middot; Documentation</p>
+          <h2>Guides, configuration, and technical references</h2>
+          <p>
+            Everything required to install on Fedora 45, customize <code>nexshell.toml</code>, integrate desktop themes, and configure keyboard shortcuts.
+          </p>
+        </div>
+
+        <div class="docs-grid">
+          <a href="./README.md" class="doc-card">
+            <div>
+              <span class="doc-num">01</span>
+              <h3>Repository README</h3>
+              <p>Project overview, feature highlights, screenshots, and quick start commands for Fedora 45 and web preview.</p>
+            </div>
+            <span class="doc-path">README.md &rarr;</span>
+          </a>
+
+          <a href="./docs/INSTALLATION.md" class="doc-card">
+            <div>
+              <span class="doc-num">02</span>
+              <h3>Installation Guide</h3>
+              <p>Fedora 45 RPM/DNF packaging workflow, required system packages, Vulkan verification, and troubleshooting.</p>
+            </div>
+            <span class="doc-path">docs/INSTALLATION.md &rarr;</span>
+          </a>
+
+          <a href="./docs/CONFIGURATION.md" class="doc-card">
+            <div>
+              <span class="doc-num">03</span>
+              <h3>Configuration Reference</h3>
+              <p>Complete schema for <code>~/.config/nexshell/nexshell.toml</code> including Wayland, opacity, font, PTY, and themes.</p>
+            </div>
+            <span class="doc-path">docs/CONFIGURATION.md &rarr;</span>
+          </a>
+
+          <a href="./docs/THEMING.md" class="doc-card">
+            <div>
+              <span class="doc-num">04</span>
+              <h3>Theming &amp; Desktop Sync</h3>
+              <p>Priority list of watched XDG theme files, 3-second hot-reload fingerprint, custom overrides, and all 8 built-in palettes.</p>
+            </div>
+            <span class="doc-path">docs/THEMING.md &rarr;</span>
+          </a>
+
+          <a href="./docs/KEYBINDS.md" class="doc-card">
+            <div>
+              <span class="doc-num">05</span>
+              <h3>Keyboard Shortcuts</h3>
+              <p>Default chords for tabs, vertical/horizontal splits, pane zoom, font scaling, clipboard, and POSIX control signals.</p>
+            </div>
+            <span class="doc-path">docs/KEYBINDS.md &rarr;</span>
+          </a>
+
+          <a href="./docs/ARCHITECTURE.md" class="doc-card">
+            <div>
+              <span class="doc-num">06</span>
+              <h3>Architecture Overview</h3>
+              <p>Rust crate layout, GPU canvas VT100 renderer, binary split-pane tree, and bash prompt isolation details.</p>
+            </div>
+            <span class="doc-path">docs/ARCHITECTURE.md &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal: License & Terms of Service -->
+    <section id="legal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">04 &middot; License &amp; Terms</p>
+          <h2>Open-source licensing and usage terms</h2>
+          <p>
+            NexShell is free and open-source software distributed under the permissive MIT License with transparent terms for local shell usage and downloads.
+          </p>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-card">
+            <div>
+              <h3>MIT License</h3>
+              <p>
+                Permissive open-source license granting free rights to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of NexShell with copyright attribution.
+              </p>
+            </div>
+            <div class="legal-actions">
+              <button type="button" class="btn-secondary" data-open-legal="license">Read Full License</button>
+              <a href="./LICENSE" class="btn-ghost" style="padding: 10px 14px;">Open LICENSE File</a>
+            </div>
+          </div>
+
+          <div class="legal-card">
+            <div>
+              <h3>Terms of Service</h3>
+              <p>
+                Covers local PTY shell execution responsibility, read-only XDG desktop theme access, zero telemetry, checksum verification, third-party trademarks, and no-warranty notice.
+              </p>
+            </div>
+            <div class="legal-actions">
+              <button type="button" class="btn-secondary" data-open-legal="terms">Read Terms of Service</button>
+              <a href="./TERMS.md" class="btn-ghost" style="padding: 10px 14px;">Open TERMS.md File</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--fg);">NexShell</strong> &middot; &copy; 2026 NexShell Contributors &middot; Pure Wayland Terminal for Fedora 45
+      </div>
+      <div class="footer-links">
+        <a href="./nexshell-fedora45.zip" download="nexshell-fedora45.zip">Download v0.8.0</a>
+        <a href="./README.md">README</a>
+        <a href="./LICENSE">MIT License</a>
+        <a href="./TERMS.md">Terms of Service</a>
+        <a href="./index.html">Web Preview</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-box">
+      <div class="modal-head">
+        <h3 class="modal-head-title" id="lightbox-title">Screenshot Preview</h3>
+        <button type="button" class="btn-ghost" data-close-modal>Close (Esc)</button>
+      </div>
+      <img id="lightbox-image" class="lightbox-img" src="" alt="Expanded NexShell screenshot" />
+    </div>
+  </div>
+
+  <!-- Legal Reader Modal -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal-box">
+      <div class="modal-head">
+        <h3 class="modal-head-title" id="legal-modal-title">Legal Notice</h3>
+        <button type="button" class="btn-ghost" data-close-modal>Close (Esc)</button>
+      </div>
+      <div class="legal-modal-body" id="legal-modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Copy-to-clipboard with inline feedback (no window.alert)
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          var original = btn.textContent;
+          function markCopied() {
+            btn.textContent = "Copied";
+            btn.style.borderColor = "#8bd49c";
+            btn.style.color = "#8bd49c";
+            setTimeout(function () {
+              btn.textContent = original;
+              btn.style.borderColor = "";
+              btn.style.color = "";
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              fallbackCopy(text);
+              markCopied();
+            });
+          } else {
+            fallbackCopy(text);
+            markCopied();
+          }
+        });
+      });
+
+      function fallbackCopy(text) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(area);
+      }
+
+      // Lightbox modal
+      var lightboxModal = document.getElementById("lightbox-modal");
+      var lightboxImg = document.getElementById("lightbox-image");
+      var lightboxTitle = document.getElementById("lightbox-title");
+
+      document.querySelectorAll("[data-lightbox-src]").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          lightboxImg.src = trigger.getAttribute("data-lightbox-src") || "";
+          lightboxTitle.textContent = trigger.getAttribute("data-lightbox-title") || "NexShell Screenshot";
+          lightboxModal.classList.add("open");
+        });
+      });
+
+      // Legal reader modal
+      var legalModal = document.getElementById("legal-modal");
+      var legalTitle = document.getElementById("legal-modal-title");
+      var legalContent = document.getElementById("legal-modal-content");
+
+      var LICENSE_TEXT = [
+        "MIT License",
+        "",
+        "Copyright (c) 2026 NexShell Contributors",
+        "",
+        "Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "of this software and associated documentation files (the \"Software\"), to deal",
+        "in the Software without restriction, including without limitation the rights",
+        "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+        "copies of the Software, and to permit persons to whom the Software is",
+        "furnished to do so, subject to the following conditions:",
+        "",
+        "The above copyright notice and this permission notice shall be included in all",
+        "copies or substantial portions of the Software.",
+        "",
+        "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR",
+        "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,",
+        "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+        "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,",
+        "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE",
+        "SOFTWARE."
+      ].join("\n");
+
+      var TERMS_HTML =
+        "<h4>1. Open-Source License Grant</h4>" +
+        "<p>NexShell is distributed as free and open-source software under the MIT License. In the event of any conflict regarding source code use or redistribution, the MIT License governs.</p>" +
+        "<h4>2. Local Shell Execution &amp; User Responsibility</h4>" +
+        "<p>NexShell executes commands directly against your local shell (such as GNU bash) via a local pseudo-terminal (PTY). You are responsible for reviewing commands, packaging scripts (install.sh), and configuration changes before running them. NexShell includes zero telemetry, analytics, or remote crash reporting.</p>" +
+        "<h4>3. Desktop Theme &amp; Configuration Access</h4>" +
+        "<p>When follow_desktop_theme is enabled, NexShell reads standard XDG desktop theme files in read-only mode to match colors, fonts, and corner radius. Application writes are restricted to ~/.config/nexshell/ and ~/.cache/nexshell/.</p>" +
+        "<h4>4. Downloads &amp; Interactive Web Preview</h4>" +
+        "<p>Release archives are published with SHA-256 checksums for local verification. The browser preview simulates terminal output strictly inside your browser and does not access your host system.</p>" +
+        "<h4>5. No Warranty &amp; Limitation of Liability</h4>" +
+        "<p>THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHORS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM USE OF THE SOFTWARE.</p>" +
+        "<h4>6. Trademarks</h4>" +
+        "<p>Fedora is a trademark of Red Hat, Inc. Rust and Cargo are trademarks of the Rust Foundation. Vulkan is a registered trademark of the Khronos Group Inc. NexShell is an independent open-source project.</p>";
+
+      document.querySelectorAll("[data-open-legal]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var kind = btn.getAttribute("data-open-legal");
+          if (kind === "license") {
+            legalTitle.textContent = "MIT License";
+            legalContent.innerHTML = "<pre>" + LICENSE_TEXT.replace(/</g, "&lt;") + "</pre>";
+          } else {
+            legalTitle.textContent = "Terms of Service (Effective December 22, 2026)";
+            legalContent.innerHTML = TERMS_HTML;
+          }
+          legalModal.classList.add("open");
+        });
+      });
+
+      function closeAllModals() {
+        lightboxModal.classList.remove("open");
+        legalModal.classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+        btn.addEventListener("click", closeAllModals);
+      });
+
+      [lightboxModal, legalModal].forEach(function (backdrop) {
+        backdrop.addEventListener("click", function (e) {
+          if (e.target === backdrop) closeAllModals();
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAllModals();
+      });
+    })();
+  </script>
+</body>
+</html>
